@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Étude Théologique — Académie Emmanuel DPV2</title>
+  <meta name="description" content="Liseuse d'étude biblique complète, exégèse, attributs divins et audio intégral.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- BARRE SUPÉRIEURE DE NAVIGATION -->
+  <header class="topbar-wrapper">
+    <div class="topbar">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">Ω</div>
+        <div class="brand-info">
+          <span class="brand-title">EMMANUEL DPV2</span>
+          <span class="brand-subtitle">Académie & Enseignements</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Accueil & Éditorial</a></li>
+          <li><a href="etudes.html" class="nav-link active">Tous les Cours</a></li>
+          <li><a href="themes.html" class="nav-link">Thèmes & Cursus</a></li>
+          <li><a href="contact.html" class="nav-link">Contact & Requêtes</a></li>
+        </ul>
+      </nav>
+
+      <a href="etudes.html" class="nav-cta">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Retour aux Cours</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- EN-TÊTE MAJESTUEUX DE L'ÉTUDE -->
+  <section class="study-header-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Académie</a>
+        <span>/</span>
+        <a href="etudes.html">Corpus d'Études</a>
+        <span>/</span>
+        <span id="studyBreadcrumbTitle">Lecture en cours</span>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <span class="badge-gold" id="studyCategoryBadge">THÉOLOGIE SYSTÉMATIQUE</span>
+      </div>
+
+      <h1 class="study-title-hero" id="studyTitle">Titre de l'Enseignement</h1>
+      <p class="study-subtitle-hero" id="studySubtitle">Sous-titre et contextualisation doctrinale du message.</p>
+
+      <div class="study-meta-hero">
+        <div class="meta-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Durée de lecture : <strong id="studyReadingTime">14 min</strong></span>
+        </div>
+        <div class="meta-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Date : <strong id="studyDate">24 Novembre 2026</strong></span>
+        </div>
+        <div class="meta-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <span>Format : <strong>Presse & Traité Théologique</strong></span>
+        </div>
+      </div>
+
+      <!-- Lecteur Audio Intégré -->
+      <div id="studyAudioContainer"></div>
+    </div>
+  </section>
+
+  <!-- LISEUSE AVEC SOMMAIRE ET CONTENU EXÉGÉTIQUE -->
+  <main class="container">
+    <div class="reader-layout">
+      <!-- Colonne Sommaire Flottant -->
+      <aside class="reader-sidebar">
+        <div class="toc-card">
+          <h3 class="toc-title">Plan de l'Enseignement</h3>
+          <ul class="toc-list" id="tocList">
+            <!-- Rempli par app.js -->
+          </ul>
+        </div>
+
+        <div style="background: var(--bg-accent-soft); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.4rem; font-size: 0.88rem; color: var(--blue-night);">
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--gold-dark);">Note Herméneutique</h4>
+          <p style="font-family: var(--font-body); line-height: 1.6;">
+            Toutes les citations annotées <strong>[AMP]</strong> renvoient à l'<em>Amplified Bible</em>, restituant la pleine amplitude hébraïque et grecque des termes inspirés.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Corps du Cours -->
+      <article class="reader-content">
+        <div id="studySectionsContent">
+          <!-- Rempli par app.js -->
+        </div>
+
+        <!-- Punchline Finale -->
+        <div id="studyPunchlineBox"></div>
+      </article>
+    </div>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-brand-title">ACADÉMIE EMMANUEL DPV2</h3>
+          <p class="footer-desc">
+            La vitrine d'excellence dédiée à l'édification doctrinale, aux attributs divins et à la formation de disciples affermis pour la gloire de Dieu.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Cursus & Disciplines</h4>
+          <ul class="footer-links">
+            <li><a href="etudes.html?q=Théologie">Théologie Systématique</a></li>
+            <li><a href="etudes.html?q=Attributs">Attributs Divins</a></li>
+            <li><a href="etudes.html?q=Apologétique">Apologétique Chrétienne</a></li>
+            <li><a href="etudes.html?q=Pratique">Repos Opérationnel</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil & Éditorial</a></li>
+            <li><a href="etudes.html">Catalogue des Études</a></li>
+            <li><a href="themes.html">Cursus Thématiques</a></li>
+            <li><a href="contact.html">Chaire de Communion & Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Écoute & Médias</h4>
+          <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem;">
+            Chaque enseignement s'accompagne d'un fichier audio haute fidélité pour une assimilation dans le sanctuaire de votre méditation.
+          </p>
+          <span class="badge-gold">Format Presse & Académique</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026-2027 Académie Emmanuel DPV2. Tous droits réservés.</span>
+        <span>Conçu pour la transmission inaltérable de la Parole de Vérité.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
