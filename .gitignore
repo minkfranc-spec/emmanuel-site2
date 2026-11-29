@@ -1,1 +1,10 @@
 clef_github.txt
+cles_github.txt
+.env
+audios/
+images/
+*.m4a
+*.mp3
+*.jpg
+*.jpeg
+*.png
