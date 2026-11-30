@@ -122,6 +122,30 @@ const App = {
       searchInput.value = initialQuery;
     }
 
+    // Remplir dynamiquement les options du filtre de catégories si présent
+    if (categoryFilter) {
+      const allCategories = new Set();
+      this.studies.forEach(s => {
+        if (s.categorie) {
+          s.categorie.split('|').forEach(c => {
+            const clean = c.trim();
+            if (clean) allCategories.add(clean);
+          });
+        }
+      });
+
+      // Sauvegarder la valeur sélectionnée actuelle
+      const currentVal = categoryFilter.value;
+      categoryFilter.innerHTML = '<option value="">Tous les Thèmes & Disciplines</option>';
+      Array.from(allCategories).sort().forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categoryFilter.appendChild(opt);
+      });
+      if (currentVal) categoryFilter.value = currentVal;
+    }
+
     const render = () => {
       const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
       const selectedCategory = categoryFilter ? categoryFilter.value : '';
@@ -304,60 +328,93 @@ const App = {
     }
   },
 
-  // PAGE THÈMES
+  // PAGE THÈMES & CURSUS (DYNAMIQUE)
   initThemesPage() {
-    // Calcul des catégories disponibles depuis le fichier JSON
-    const counts = {};
-    this.studies.forEach(s => {
-      const parts = s.categorie.split('|').map(c => c.trim());
-      parts.forEach(cat => {
-        counts[cat] = (counts[cat] || 0) + 1;
-      });
-    });
-
     const themesContainer = document.getElementById('themesListContainer');
     if (!themesContainer) return;
 
-    const predefinedThemes = [
-      {
-        id: 'theologie',
-        name: 'Théologie Systématique',
-        desc: 'Étude rationnelle et révélée de la nature divine, des décrets éternels et de la cosmologie biblique.',
+    // Métadonnées / descriptions par défaut pour les thèmes connus
+    const themeMetadata = {
+      "HISTOIRE DE L'ÉGLISE": {
+        desc: "Les réveils, les conciles, les réformes et les tournants majeurs de la foi à travers les siècles.",
+        icon: '📜'
+      },
+      "JUSTIFICATION PAR LA FOI": {
+        desc: "L'émancipation du légalisme et la découverte de la justice imputée par la seule grâce en Jésus-Christ.",
+        icon: '⚖️'
+      },
+      "VIE CHRÉTIENNE": {
+        desc: "Sanctification quotidienne, foi active, autorité royale et communion fraternelle vivante.",
+        icon: '🌿'
+      },
+      "THÉOLOGIE SYSTÉMATIQUE": {
+        desc: "Étude rationnelle et révélée de la nature divine, des décrets éternels et de la cosmologie biblique.",
         icon: '🏛️'
       },
-      {
-        id: 'attributs',
-        name: 'Attributs Divins & Aséité',
-        desc: 'Contemplation des perfections incommunicables et communicables de l’Éternel Tout-Suffisant.',
+      "ATTRIBUTS DIVINS": {
+        desc: "Contemplation des perfections incommunicables et communicables de l’Éternel Tout-Suffisant.",
         icon: '✨'
       },
-      {
-        id: 'apologetique',
-        name: 'Apologétique & Philosophie',
-        desc: 'Défense argumentée de la foi chrétienne face aux philosophies antiques et idéologies contemporaines.',
+      "APOLOGÉTIQUE": {
+        desc: "Défense argumentée de la foi chrétienne face aux philosophies antiques et idéologies contemporaines.",
         icon: '🛡️'
-      },
-      {
-        id: 'foi-pratique',
-        name: 'Vie Pratique & Repos Intérieur',
-        desc: 'Application concrète des doctrines bibliques dans la vie active, le travail et la sanctification.',
-        icon: '🌿'
       }
-    ];
+    };
 
-    themesContainer.innerHTML = predefinedThemes.map(t => {
-      return `
+    // Calcul dynamique de chaque catégorie et comptage des enseignements associés
+    const categoriesMap = new Map();
+
+    this.studies.forEach(study => {
+      if (study.categorie) {
+        study.categorie.split('|').forEach(rawCat => {
+          const cat = rawCat.trim();
+          if (cat) {
+            const current = categoriesMap.get(cat) || { count: 0, sampleTitle: study.titre };
+            current.count += 1;
+            categoriesMap.set(cat, current);
+          }
+        });
+      }
+    });
+
+    // Mettre à jour l'en-tête du nombre de thèmes si l'élément existe
+    const heading = document.getElementById('themesHeading');
+    if (heading && categoriesMap.size > 0) {
+      heading.textContent = `Les ${categoriesMap.size} Piliers & Cursus de l'Académie`;
+    }
+
+    if (categoriesMap.size === 0) {
+      themesContainer.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">Aucun thème disponible pour le moment.</p>';
+      return;
+    }
+
+    // Affichage des cartes de thèmes dynamiques
+    const htmlCards = [];
+    categoriesMap.forEach((info, categoryName) => {
+      const meta = themeMetadata[categoryName] || {
+        desc: `Parcours thématique approfondi tiré des enseignements de l'Académie (ex: ${info.sampleTitle.replace(/✨|⚔️/g, '').trim()}).`,
+        icon: '📖'
+      };
+
+      const countText = `${info.count} cours disponible${info.count > 1 ? 's' : ''}`;
+
+      htmlCards.push(`
         <div class="theme-card">
-          <div class="theme-icon">${t.icon}</div>
-          <h3 class="theme-title">${t.name}</h3>
-          <p class="theme-desc">${t.desc}</p>
-          <a href="etudes.html?q=${encodeURIComponent(t.name)}" class="link-read" style="margin-top: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div class="theme-icon" style="margin-bottom: 0;">${meta.icon}</div>
+            <span class="badge-gold" style="font-size: 0.75rem;">${countText}</span>
+          </div>
+          <h3 class="theme-title" style="text-transform: capitalize;">${categoryName.toLowerCase()}</h3>
+          <p class="theme-desc">${meta.desc}</p>
+          <a href="etudes.html?q=${encodeURIComponent(categoryName)}" class="link-read" style="margin-top: 1.2rem;">
             <span>Explorer les cours</span>
             <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </a>
         </div>
-      `;
-    }).join('');
+      `);
+    });
+
+    themesContainer.innerHTML = htmlCards.join('');
   }
 };
 
